@@ -1,0 +1,15 @@
+# Ignore compile output
+target/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Ignore configuration and IDEs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Dockerfile
+docker-compose*
+*.log

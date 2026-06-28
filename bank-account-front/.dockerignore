@@ -1,0 +1,13 @@
+# Ignore local package files and compilation folders
+node_modules/
+dist/
+.angular/
+
+# Ignore configuration and IDEs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Dockerfile
+docker-compose*
+*.log

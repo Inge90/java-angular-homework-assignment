@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./bank-account-api
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./bank-account-api/data:/app/data
+    environment:
+      # Direct SQLite database file to the persistent volume mount path
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/app/data/bank.db
+      - SPRING_JPA_DATABASE_PLATFORM=org.hibernate.community.dialect.SQLiteDialect
+    restart: always
+
+  frontend:
+    build:
+      context: ./bank-account-front
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
